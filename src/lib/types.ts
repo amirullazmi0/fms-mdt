@@ -42,8 +42,11 @@ export interface MdtDuty {
     unloadingName: string;
     driverId: string;
     driverName: string;
-    targetRit: number | null;
+    targetRit: number | null; // target unit ini = target fleet ÷ jumlah DT fleet
     targetTon: number | null;
+    fleetTargetRit?: number | null; // target fleet (rute) per shift
+    fleetTargetTon?: number | null;
+    fleetUnits?: number; // jumlah DT di fleet itu
     loading: MdtSite; // pit rute
     unloading: MdtSite; // dumping rute
 }

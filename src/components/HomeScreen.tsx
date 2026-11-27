@@ -162,8 +162,8 @@ export function HomeScreen({
                         <p className="col-span-2 flex items-center gap-1.5 text-sm font-medium text-muted">
                             <TrendingUp className="size-4" /> Produksi shift {prod ? `· per ${clock(prod.at)}` : ''}
                         </p>
-                        <Stat label="Ritase" value={prod ? num(prod.rit) : '-'} target={duty?.targetRit} />
-                        <Stat label="Tonase" value={prod ? `${num(prod.ton)} t` : '-'} target={duty?.targetTon} unit="t" />
+                        <Stat label="Ritase" value={prod ? num(prod.rit) : '-'} target={duty?.targetRit} fleet={duty?.fleetTargetRit} units={duty?.fleetUnits} />
+                        <Stat label="Tonase" value={prod ? `${num(prod.ton)} t` : '-'} target={duty?.targetTon} unit="t" fleet={duty?.fleetTargetTon} units={duty?.fleetUnits} />
                         <Stat label="Cycle time" value={prod?.avgCycleMs ? `${num(prod.avgCycleMs / 60000)} mnt` : '-'} />
                         <Stat label="Kecepatan unit" value={pos ? `${pos.speed} km/j` : '-'} icon={<Navigation className="size-3.5" />} />
                     </section>
@@ -239,12 +239,17 @@ export function HomeScreen({
     );
 }
 
-function Stat({ label, value, target, unit, icon }: { label: string; value: string; target?: number | null; unit?: string; icon?: React.ReactNode }) {
+function Stat({
+    label, value, target, unit, icon, fleet, units,
+}: { label: string; value: string; target?: number | null; unit?: string; icon?: React.ReactNode; fleet?: number | null; units?: number }) {
     return (
         <div className="min-w-0 rounded-xl bg-panel-2 p-2.5">
             <p className="flex items-center gap-1 truncate text-xs text-muted">{icon}{label}</p>
             <p className="truncate text-[clamp(1.1rem,2.6vh,1.6rem)] font-bold leading-tight">{value}</p>
             {target ? <p className="truncate text-xs text-muted">target {num(target)}{unit ? ` ${unit}` : ''}</p> : null}
+            {fleet && units && units > 1 ? (
+                <p className="truncate text-[0.65rem] text-muted/70">fleet {num(fleet)}{unit ? ` ${unit}` : ''} ÷ {units} DT</p>
+            ) : null}
         </div>
     );
 }
