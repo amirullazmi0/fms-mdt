@@ -1,6 +1,5 @@
 'use client';
 
-import { Link2 } from 'lucide-react';
 import { useState } from 'react';
 import { errText } from '@/lib/api';
 import { Keypad } from './Keypad';
@@ -29,16 +28,14 @@ export function PairScreen({ onPair }: { onPair: (code: string, name: string) =>
     return (
         <main className="mx-auto grid h-dvh w-full max-w-5xl grid-rows-[auto_minmax(0,1fr)] gap-4 overflow-hidden p-4 md:grid-cols-2 md:grid-rows-1 md:items-center md:gap-10">
             <div>
-                <div className="mb-3 grid size-14 place-items-center rounded-2xl bg-brand text-brand-foreground">
-                    <Link2 className="size-7" />
-                </div>
-                <h1 className="text-[clamp(1.5rem,3.6vh,2.25rem)] font-bold leading-tight">Pasangkan Tablet ke Unit</h1>
+                <p className="text-sm font-medium text-muted">Tablet belum terpasang</p>
+                <h1 className="text-[clamp(1.5rem,3.6vh,2.25rem)] font-bold leading-tight">Pasangkan tablet ke unit</h1>
                 <p className="mt-2 text-muted">
                     Minta <b className="text-fg">kode pairing 6 digit</b> ke supervisor / dispatcher (menu <b className="text-fg">Armada → unit → Tablet MDT</b>).
                     Kode berlaku 10 menit dan butuh sinyal.
                 </p>
                 <label className="mt-4 block">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-muted">Nama tablet (opsional)</span>
+                    <span className="text-sm font-medium text-muted">Nama tablet (opsional)</span>
                     <input
                         value={name}
                         onChange={(e) => setName(e.target.value)}
@@ -47,6 +44,7 @@ export function PairScreen({ onPair }: { onPair: (code: string, name: string) =>
                         className="mt-1 h-12 w-full rounded-xl border border-line bg-panel px-4 text-lg outline-none focus:ring-2 focus:ring-brand"
                     />
                 </label>
+                <p className="mt-6 text-sm text-muted/70">Powered by <b className="font-semibold text-muted">Faztrack</b></p>
             </div>
             <div className="flex h-full min-h-0 flex-col gap-3 md:max-h-[34rem]">
                 <div className="flex justify-center gap-2" aria-label="Kode pairing">

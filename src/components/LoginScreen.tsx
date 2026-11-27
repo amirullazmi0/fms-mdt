@@ -1,6 +1,5 @@
 'use client';
 
-import { HardHat } from 'lucide-react';
 import { useState } from 'react';
 import { UNIT_TYPE } from '@/lib/labels';
 import type { MdtBootstrap } from '@/lib/types';
@@ -46,7 +45,7 @@ export function LoginScreen({
         <main className="mx-auto grid h-dvh w-full max-w-6xl grid-rows-[auto_minmax(0,1fr)] gap-4 overflow-hidden p-4">
             <header className="flex items-center justify-between gap-4">
                 <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-muted">{UNIT_TYPE[bootstrap?.unit.unitType ?? 'DT'] ?? 'Unit'}</p>
+                    <p className="text-sm font-medium text-muted">{UNIT_TYPE[bootstrap?.unit.unitType ?? 'DT'] ?? 'Unit'}</p>
                     <h1 className="truncate text-[clamp(1.5rem,3.6vh,2.25rem)] font-bold leading-tight">{bootstrap?.unit.label ?? 'Unit'}</h1>
                 </div>
                 <SyncBadge online={online} pending={pending} lastSync={lastSync} />
@@ -55,13 +54,13 @@ export function LoginScreen({
             <div className="grid min-h-0 gap-4 md:grid-cols-2 md:gap-8">
                 <section className="flex min-h-0 flex-col overflow-hidden">
                     <h2 className="flex items-center gap-2 text-xl font-bold">
-                        <HardHat className="size-6 text-brand" /> Login Operator
+                        Login operator
                     </h2>
                     <p className="mt-1 truncate text-muted">
                         {duty ? <>{duty.shiftName} · {duty.routeName} · terjadwal: <b className="text-fg">{duty.driverName}</b></> : 'Unit belum ada penugasan shift.'}
                     </p>
                     <label className="mt-3 block">
-                        <span className="text-xs font-semibold uppercase tracking-wide text-muted">NIK</span>
+                        <span className="text-sm font-medium text-muted">NIK</span>
                         <input
                             value={employeeNo}
                             onChange={(e) => setEmployeeNo(e.target.value)}
@@ -90,6 +89,7 @@ export function LoginScreen({
                             ))}
                         </div>
                     )}
+                    <p className="mt-auto shrink-0 pt-3 text-sm text-muted/70">Powered by <b className="font-semibold text-muted">Faztrack</b></p>
                 </section>
 
                 <section className="flex min-h-0 flex-col gap-3">

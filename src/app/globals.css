@@ -25,6 +25,11 @@
   --color-muted: var(--muted);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  /* Sudut membulat sedang: tombol tetap besar untuk sarung tangan, tapi tidak membulat seperti template. */
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 14px;
 }
 
 /* Label titik & zona di peta MDT (selalu tampil): gelap, huruf jelas. */

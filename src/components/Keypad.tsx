@@ -17,7 +17,7 @@ export function Keypad({
     className?: string;
 }) {
     const press = (d: string) => value.length < max && onChange(value + d);
-    const key = 'min-h-0 rounded-2xl bg-panel-2 text-[clamp(1.5rem,4vh,2.25rem)] font-bold active:scale-95 active:bg-line transition disabled:opacity-40';
+    const key = 'min-h-0 rounded-2xl border border-line bg-panel-2 text-[clamp(1.5rem,4vh,2.25rem)] font-bold active:scale-95 active:bg-line transition disabled:opacity-40';
     return (
         <div className={cn('grid min-h-0 grid-cols-3 grid-rows-5 gap-[clamp(0.4rem,1.2vh,0.75rem)]', className)}>
             {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (

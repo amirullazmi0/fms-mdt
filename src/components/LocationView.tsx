@@ -59,7 +59,7 @@ export function LocationView({
                         <span className="absolute left-0 top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400 ring-4 ring-emerald-400/25" />
                         <span className="absolute right-0 top-1/2 size-4 -translate-y-1/2 translate-x-1/2 rounded-full bg-orange-400 ring-4 ring-orange-400/25" />
                         {p != null && (
-                            <span className="absolute top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl bg-brand text-brand-foreground shadow-lg" style={{ left: `${p * 100}%` }}>
+                            <span className="absolute top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl bg-brand text-brand-foreground ring-2 ring-bg" style={{ left: `${p * 100}%` }}>
                                 <Truck className="size-6" />
                             </span>
                         )}
@@ -95,7 +95,7 @@ export function LocationView({
                 {!online && (
                     <span className="absolute right-2 top-2 z-[1000] rounded-lg bg-bg/85 px-2 py-1 text-xs text-amber-200">Tanpa sinyal: peta dasar mungkin kosong</span>
                 )}
-                <div className="absolute bottom-2 left-2 right-2 z-[1000] flex flex-wrap items-center gap-2 rounded-xl bg-bg/85 px-3 py-2 text-sm backdrop-blur">
+                <div className="absolute bottom-2 left-2 right-2 z-[1000] flex flex-wrap items-center gap-2 rounded-xl bg-bg/90 px-3 py-2 text-sm">
                     <Satellite className={cn('size-4', stale ? 'text-amber-300' : 'text-emerald-400')} />
                     <span className="font-mono">{pos ? `${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)}` : '—'}</span>
                     <span className={stale ? 'text-amber-200' : 'text-muted'}>

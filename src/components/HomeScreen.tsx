@@ -72,7 +72,7 @@ export function HomeScreen({
             {/* Unit, operator, sinkron */}
             <header className="flex min-w-0 items-center gap-3">
                 <div className="mr-auto min-w-0">
-                    <p className="truncate text-xs font-semibold uppercase tracking-wide text-muted">
+                    <p className="truncate text-sm font-medium text-muted">
                         {UNIT_TYPE[unit?.unitType ?? 'DT'] ?? 'Unit'} · {operator?.name ?? '-'}
                     </p>
                     <h1 className="truncate text-[clamp(1.25rem,3.2vh,2rem)] font-bold leading-tight">{unit?.label ?? 'Unit'}</h1>
@@ -106,7 +106,7 @@ export function HomeScreen({
                 {/* Ringkasan kiri: status, penugasan, produksi. Dipadatkan agar muat. HP: disembunyikan. */}
                 <aside className="hidden min-h-0 grid-rows-[auto_auto_minmax(0,1fr)] gap-3 md:grid">
                     <section className={cn('rounded-2xl p-4 ring-2', tone ? `${tone.soft} ${tone.ring}` : 'bg-panel ring-line')}>
-                        <p className="text-xs font-semibold uppercase tracking-wide opacity-80">Status sekarang</p>
+                        <p className="text-sm font-medium opacity-80">Status sekarang</p>
                         {current ? (
                             <>
                                 <p className="truncate text-[clamp(1.5rem,4vh,2.5rem)] font-black leading-tight text-fg">{current.name}</p>
@@ -123,7 +123,7 @@ export function HomeScreen({
                     <section className="rounded-2xl bg-panel p-4">
                         {duty ? (
                             <>
-                                <p className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
+                                <p className="flex items-center justify-between gap-2 text-sm font-medium text-muted">
                                     <span className="truncate">{duty.shiftName} · Fleet {duty.routeName}</span>
                                     <span className={cn('shrink-0 rounded-md px-1.5 py-0.5 normal-case', SHIFT_TONE[duty.shiftStatus] ?? 'bg-panel-2')}>
                                         {duty.shiftStatus === 'active' ? 'Berjalan' : duty.shiftStatus === 'finishing' ? 'Shift ditutup' : `Mulai ${clock(duty.plannedStart)}`}
@@ -146,7 +146,7 @@ export function HomeScreen({
                     </section>
 
                     <section className="grid min-h-0 grid-cols-2 content-start gap-2 overflow-hidden rounded-2xl bg-panel p-3">
-                        <p className="col-span-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
+                        <p className="col-span-2 flex items-center gap-1.5 text-sm font-medium text-muted">
                             <TrendingUp className="size-4" /> Produksi shift {prod ? `· per ${clock(prod.at)}` : ''}
                         </p>
                         <Stat label="Ritase" value={prod ? num(prod.rit) : '-'} target={duty?.targetRit} />
@@ -248,7 +248,7 @@ function Confirm({
 }) {
     return (
         <div className="fixed inset-0 z-[2000] grid place-items-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label={title}>
-            <div className="w-full max-w-md rounded-2xl bg-panel p-6 shadow-2xl">
+            <div className="w-full max-w-md rounded-2xl border border-line bg-panel p-6">
                 <h2 className="text-2xl font-bold">{title}</h2>
                 <p className="mt-2 text-lg text-muted">{body}</p>
                 <div className="mt-6 grid grid-cols-2 gap-3">
