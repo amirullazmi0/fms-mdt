@@ -126,7 +126,7 @@ export function HomeScreen({
                                 <p className="flex items-center gap-2 font-mono text-[clamp(1.25rem,3.4vh,2.25rem)] font-bold text-fg">
                                     <Timer className="size-6" /> {duration(now - current.since)}
                                 </p>
-                                <p className="text-xs opacity-80">{CATEGORY[current.category].label} · mulai {clock(current.since)}</p>
+                                <p className="text-xs opacity-80">{CATEGORY[current.category].label} · mulai {clock(current.since)}{current.auto ? ' · otomatis (GPS)' : ''}</p>
                             </>
                         ) : (
                             <p className="mt-1 text-lg font-semibold text-fg">Belum ada status. Pilih di samping.</p>

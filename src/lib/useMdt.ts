@@ -60,7 +60,7 @@ export function useMdt() {
             if (pending === 0 && b.current?.delayCode) {
                 const code = b.delayCodes.find((c) => c.code === b.current!.delayCode);
                 if (code) {
-                    const cur: LocalStatus = { delayCode: code.code, name: code.name, category: code.category, since: b.current.startAt };
+                    const cur: LocalStatus = { delayCode: code.code, name: code.name, category: code.category, since: b.current.startAt, auto: b.current.source === 'auto' };
                     await kv.set(STATUS_KEY, cur);
                     patch({ current: cur });
                 }

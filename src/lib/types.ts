@@ -134,6 +134,7 @@ export interface LocalStatus {
     name: string;
     category: DelayCategory;
     since: number;
+    auto?: boolean; // diisi status otomatis dari GPS (server), bukan ditekan operator
 }
 
 export interface ApiEnvelope<T> {
