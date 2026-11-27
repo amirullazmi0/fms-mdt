@@ -99,6 +99,18 @@ export interface MdtBootstrap {
     operators: MdtOperator[];
     current: UnitStatusLog | null;
     position: MdtPosition | null; // posisi terakhir dari tracker unit (saat sync)
+    zones?: SpeedZone[]; // zona batas kecepatan & bahaya aktif (dicek di tablet, tanpa sinyal)
+}
+
+/** Zona batas kecepatan. hazard = titik bahaya (lubang, longsoran): diperingatkan setiap mendekat. */
+export interface SpeedZone {
+    id: string;
+    name: string;
+    kind: 'downhill' | 'crossing' | 'barge' | 'other' | 'hazard';
+    lat: number;
+    lng: number;
+    radius: number; // meter
+    limitKmh: number;
 }
 
 export interface MdtPairResponse {

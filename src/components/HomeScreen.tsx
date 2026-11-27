@@ -6,10 +6,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { CATEGORY, CATEGORY_ORDER, TONE, UNIT_TYPE, clock, duration, num } from '@/lib/labels';
 import type { DelayCategory, DelayCode, LocalStatus, MdtBootstrap, MdtOperator } from '@/lib/types';
 import { useUnitPosition } from '@/lib/useUnitPosition';
+import { useZoneAlert } from '@/lib/useZoneAlert';
 import { cn } from '@/lib/utils';
 import { DelayIcon } from './icons';
 import { LocationView } from './LocationView';
 import { SyncBadge } from './SyncBadge';
+import { ZoneAlertBanner } from './ZoneAlertBanner';
 
 type View = 'status' | 'lokasi';
 
@@ -47,6 +49,8 @@ export function HomeScreen({
     const [askLogout, setAskLogout] = useState(false);
     // Posisi unit dari alat GPS-nya, bukan dari tablet.
     const pos = useUnitPosition(bootstrap?.position ?? null);
+    // Peringatan zona batas kecepatan & bahaya, dihitung di tablet (tetap jalan tanpa sinyal).
+    const zone = useZoneAlert(bootstrap?.zones ?? [], pos);
     const byCategory = useMemo(() => {
         const m: Record<DelayCategory, DelayCode[]> = { working: [], standby_planned: [], standby_unplanned: [], breakdown: [] };
         (bootstrap?.delayCodes ?? []).forEach((c) => m[c.category]?.push(c));
@@ -69,6 +73,7 @@ export function HomeScreen({
 
     return (
         <main className="grid h-dvh w-dvw grid-rows-[auto_minmax(0,1fr)] gap-3 overflow-hidden p-3">
+            <ZoneAlertBanner alert={zone.alert} />
             {/* Unit, operator, sinkron */}
             <header className="flex min-w-0 items-center gap-3">
                 <div className="mr-auto min-w-0">
@@ -90,6 +95,14 @@ export function HomeScreen({
                         </button>
                     ))}
                 </div>
+                {zone.source === 'none' && (bootstrap?.zones?.length ?? 0) > 0 && (
+                    <p
+                        className="shrink-0 rounded-xl bg-amber-500/15 px-3 py-2 text-sm font-bold text-amber-300"
+                        title={zone.denied ? 'Izin lokasi tablet ditolak' : 'Belum ada posisi GPS'}
+                    >
+                        {zone.denied ? 'Izinkan lokasi' : 'Cari GPS…'}
+                    </p>
+                )}
                 <SyncBadge online={online} pending={pending} lastSync={lastSync} syncing={syncing} onSync={onSync} now={now} />
                 <button
                     type="button"
